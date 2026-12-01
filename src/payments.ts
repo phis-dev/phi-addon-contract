@@ -891,6 +891,11 @@ export type PhisPaymentCreateInput = {
   documentSubject?: PhisEntitlementSubject | null;
   /** The list line of its documents ("Order 2611-ABCDEF"); absent or `null`: the payment's description. */
   documentLabel?: string | null;
+  /**
+   * Where the payer is reached, as the consumer knows it; absent or `null`: unknown. A Provider whose page
+   * asks for an e-mail address starts from this one. Never read back: the consumer's own stays what counts.
+   */
+  customerEmail?: string | null;
 };
 
 export type PhisPaymentCommandInput = {
@@ -1213,6 +1218,8 @@ export type PhisPaymentProviderCommand = {
        * is coarser, never later, and reports that end as `checkout.expiresAt`.
        */
       expiresAt?: string | null;
+      /** As `PhisPaymentCreateInput.customerEmail`; sent only where the consumer stated one. */
+      customerEmail?: string | null;
     }
   | {
       /**
@@ -1656,12 +1663,22 @@ export type PhisPaymentDiscount = {
   minor: string;
 };
 
+/**
+ * Who a payment is taxed and documented for, the same shape both ways: what a consumer that collected the
+ * address itself hands the Provider (`PhisPaymentPricing.customer`), and what the Provider's page collected
+ * (`PhisPaymentObservedTotals.customer`). `name`, `line1`, `line2` and `city` are `null` where their side
+ * does not know them.
+ */
 export type PhisPaymentCustomerDetails = {
   country: string;
   postalCode: string | null;
   region: string | null;
   addressSource: "billing" | "shipping";
   taxIds: readonly { type: string; value: string }[];
+  name: string | null;
+  line1: string | null;
+  line2: string | null;
+  city: string | null;
 };
 
 /**
