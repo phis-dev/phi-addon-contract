@@ -1751,6 +1751,13 @@ export const PhisPaymentPricingFeatureFlag = {
   CollectsCustomerDetails: 1 << 0,
   /** The Provider's page collects a business customer's tax ids. */
   CollectsTaxIds: 1 << 1,
+  /**
+   * The Provider's page starts from what the consumer states: the customer's name and address in
+   * `pricing.customer` and the payer's `customerEmail`, filled in rather than asked again. How much the
+   * customer can still change there is the Provider's: a complete address may stand as given, a country
+   * alone may be changed. What the page finally taxed by comes back in `totals.customer` as always.
+   */
+  TakesCustomerDetails: 1 << 2,
 } as const;
 
 export type PhisPaymentAdditionKind = "tax" | "shipping" | "discount";
